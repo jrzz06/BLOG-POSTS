@@ -1,0 +1,81 @@
+/* New visual system: bold, smooth, and motion-forward */
+:root{
+  --bg-0: #0f1724;
+  --bg-1: #071029;
+  --accent-1: #6ea8ff;
+  --accent-2: #8b5cf6;
+  --glass: rgba(255,255,255,0.06);
+  --glass-2: rgba(255,255,255,0.04);
+  --muted: #9aa4b2;
+  --text: #e6eef8;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --shadow-1: 0 6px 18px rgba(3,7,18,0.6);
+  --shadow-2: 0 18px 60px rgba(3,7,18,0.6);
+  --ease: cubic-bezier(.2,.9,.25,1);
+}
+
+html,body{height:100%;}
+body{
+  margin:0; font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(110,168,255,0.06), transparent 8%),
+              radial-gradient(900px 500px at 90% 80%, rgba(139,92,246,0.06), transparent 8%),
+              linear-gradient(180deg,var(--bg-1),var(--bg-0));
+  color:var(--text);
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+}
+
+/* App shell */
+.app-shell{display:flex;min-height:100vh;gap:28px;padding:36px}
+.sidebar{width:220px;display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .mark{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));box-shadow:0 12px 40px rgba(110,168,255,0.06)}
+.nav-item{padding:10px 12px;border-radius:10px;color:var(--text);cursor:pointer;display:flex;align-items:center;gap:8px}
+.nav-item:hover{background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));transform:translateX(6px);transition:transform .28s var(--ease)}
+
+.main{flex:1;display:flex;flex-direction:column;gap:18px}
+.header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.search-wrap{display:flex;gap:12px;align-items:center}
+.search-input{width:340px;max-width:60vw}
+
+/* Floating composer */
+.composer{
+  position:sticky;top:18px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  border:1px solid var(--glass);border-radius:12px;padding:14px;box-shadow:var(--shadow-1);
+}
+.composer .form-control{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--text);border-radius:10px}
+
+/* Post feed */
+#posts{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:900px){ #posts{grid-template-columns:repeat(2,1fr)} }
+.card.post-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;border:1px solid var(--glass-2);padding:14px;box-shadow:var(--shadow-1);overflow:hidden}
+.card.post-card .card-title{font-weight:700;color:var(--text)}
+.post-image{border-radius:10px;display:block;width:100%;height:auto;margin:8px 0}
+
+/* New motion system */
+.fade-in-up{animation:flowIn .55s var(--ease) both}
+.pop{animation:softPop .36s var(--ease) both}
+.slide-down{animation:slideDownNew .42s var(--ease) both}
+.new-post{animation:spotlight .9s var(--ease) both}
+
+@keyframes flowIn{0%{opacity:0;transform:translateY(16px) scale(.995)}60%{opacity:1;transform:translateY(-4px) scale(1.002)}100%{transform:translateY(0) scale(1)}}
+@keyframes softPop{0%{transform:scale(.97);opacity:0}60%{transform:scale(1.04);opacity:1}100%{transform:scale(1)}}
+@keyframes slideDownNew{0%{transform:translateY(-20px);opacity:0}100%{transform:translateY(0);opacity:1}}
+@keyframes spotlight{0%{box-shadow:0 6px 30px rgba(110,168,255,0)}30%{box-shadow:0 28px 80px rgba(110,168,255,0.08)}100%{box-shadow:var(--shadow-1)}}
+
+/* Buttons */
+.btn{border-radius:10px}
+.btn-primary{background:linear-gradient(90deg,var(--accent-1),var(--accent-2));border:none;color:#03203a}
+.btn-outline-secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--text)}
+
+/* Saved badge */
+.saved-badge{background:linear-gradient(90deg, rgba(110,168,255,0.08), rgba(139,92,246,0.06));color:var(--text);padding:6px 8px;border-radius:10px;font-weight:600}
+
+/* Modal / saved list */
+.modal-content{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;border:1px solid var(--glass-2)}
+
+/* Theme dark toggle (root.dark flips hues) */
+:root.dark{ --bg-1:#071018; --bg-0:#03060a; --text:#eaf6ff }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce){ .fade-in-up,.pop,.slide-down,.new-post{animation:none!important} }
